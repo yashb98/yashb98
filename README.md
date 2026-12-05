@@ -1,5 +1,3 @@
-<img align="right" alt="Profile visitors" src="https://visitor-badge.laobi.icu/badge?page_id=yashb98.yashb98">
-
 I profile GPU workloads, reproduce kernel and compiler issues, and contribute fixes upstream.
 
 ### Merged upstream work
