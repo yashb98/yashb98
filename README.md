@@ -1,9 +1,5 @@
 I profile GPU workloads, reproduce kernel and compiler issues, and contribute fixes upstream.
 
-### Recent benchmark
-
-Compared one and two NVIDIA L4 GPUs for Qwen3-0.6B fine-tuning with PyTorch DDP and NCCL. At the same global batch size, two GPUs raised input throughput from 2,105 to 2,330 tokens/s across 12 timed steps on one node. [Benchmark details](https://yashb98.github.io/#nccl-scaling)
-
 ### Merged upstream work
 
 - **GPU kernels** · bitsandbytes [GB10 dispatch](https://github.com/bitsandbytes-foundation/bitsandbytes/pull/2030), [4-bit SIMT](https://github.com/bitsandbytes-foundation/bitsandbytes/pull/2039) · Helion [FP8 matmul](https://github.com/pytorch/helion/pull/3415), [epilogue stores](https://github.com/pytorch/helion/pull/3963)
