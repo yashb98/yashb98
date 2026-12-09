@@ -1,5 +1,7 @@
 I profile GPU workloads, reproduce kernel and compiler issues, and contribute fixes upstream.
 
+**Kernel benchmark** · [DeepSeek-V3 paged attention timeline](https://yashb98.github.io/deepseek-v3-paged-attention.html) · NVIDIA SOL-ExecBench #228 on B200, 0.953071 SOL, 69.089 µs geometric mean, all 38 workloads ahead of the scoring baseline.
+
 ### Merged upstream work
 
 - **Speech recognition** · ESPnet [centered STFT fix](https://github.com/espnet/espnet/pull/7133) matched batched and single-utterance decoding in the mini_an4 check, with transcript mismatches dropping from 2 to 0 on both CPU and CUDA on GB10.
