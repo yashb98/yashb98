@@ -17,6 +17,7 @@ I optimise CUDA graph updates in SGLang, measure how long people wait for vLLM r
 
 <a href="https://yashb98.github.io/writing/one-less-graph-scan.html#did-it-make-the-model-answer-faster"><img src="https://yashb98.github.io/assets/notebook/one-less-graph-scan-3.png" width="560" alt="Update time fell from 13.03 to 11.40 ms. The interval for the change in generation time spanned zero, so I couldn’t establish a speedup."></a>
 
+- [When the right GPU timing leads to the wrong decision](https://yashb98.github.io/writing/graph-timings.html) · Why one worker should ignore timings from two. [SGLang fork #16](https://github.com/Shunkangz/sglang/pull/16)
 - [One CUDA counter, two full memory reports](https://yashb98.github.io/writing/allocation-counter.html) · Why I needed a memory check to fail on call 33.
 - [When a CUDA graph keeps running yesterday’s code](https://yashb98.github.io/writing/stale-cuda-graphs.html) · How I separated stale code from a test that changed its own answers.
 
@@ -44,7 +45,7 @@ I served Qwen3-VL-8B on one GB10 and recorded **636 attempts across 11 settings*
 <details>
 <summary>Development branches, reviews and tests</summary>
 
-- **SGLang** · [Five changes merged into the development fork](https://yashb98.github.io/contributions.html#sglang-live-update). On two L4s, I reproduced a rollback failure and wrote a [regression test](https://github.com/Shunkangz/sglang/pull/8) for the maintainer’s fix. [Graph scan measurements](https://yashb98.github.io/contributions.html#sglang-patch-coverage)
+- **SGLang** · [Six PRs merged in the development fork](https://yashb98.github.io/contributions.html#sglang-live-update). Five went into the CUDA graph live-update branch and [#16](https://yashb98.github.io/contributions.html#sglang-timing-profile) into the separate cost policy branch. On two L4s, I reproduced a rollback failure and wrote a [regression test](https://github.com/Shunkangz/sglang/pull/8) for the maintainer’s fix. [Graph scan measurements](https://yashb98.github.io/contributions.html#sglang-patch-coverage)
 - **GB10 validation** · FlashInfer [MoE cache tests](https://github.com/flashinfer-ai/flashinfer/pull/4331#issuecomment-5196448225), [fork barrier tests](https://github.com/Kushagra7777/flashinfer/pull/1#issuecomment-5369567929) · HAMi-core [GPU limiter tests](https://github.com/Project-HAMi/HAMi-core/pull/353#issuecomment-6070927271)
 - **Reviews** · MLflow [span flush review](https://github.com/mlflow/mlflow/pull/25260#issuecomment-5369246943) · PyTorch [three dictionary-view `repr()` cases](https://github.com/pytorch/pytorch/pull/202871#issuecomment-7627099489) included in [#202871](https://github.com/pytorch/pytorch/blob/669d446c43455c43e11ee529bc3de091ed105f79/test/dynamo/test_repr_protocol.py#L483-L508), which closed unmerged.
 
